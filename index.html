@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="employeeApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Management</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="employeeCtrl">
+
+  <h1>Angular js task</h1>
+
+
+  <input type="text" ng-model="searchText" placeholder="Search by name">
+
+  <h3>Filter by Company:</h3>
+  <div ng-repeat="company in companies">
+    <input type="checkbox" ng-model="company.tempSelected"> {{company.name}}
+  </div>
+  <button ng-click="applyCompanyFilter()">Apply Company Filter</button>
+
+  <h3>Filter by Designation:</h3>
+  <div ng-repeat="designation in designations">
+    <input type="checkbox" ng-model="designation.tempSelected"> {{designation.name}}
+  </div>
+  <button ng-click="applyDesignationFilter()">Apply Designation Filter</button>
+  <br>
+  <button ng-click="applyHike()">Apply 10% Hike</button>
+
+  <h3>Filtered Employee List:</h3>
+  <table>
+    <tr>
+      <th>ID</th><th>Name</th><th>Company</th><th>Designation</th><th>Salary</th><th>Actions</th>
+    </tr>
+    <tr ng-repeat="emp in displayedEmployees | filter:searchText">
+      <td>{{emp.employeeId}}</td>
+      <td>{{emp.name}}</td>
+      <td>{{emp.companyName}}</td>
+      <td>{{emp.designation}}</td>
+      <td>{{emp.salary}}</td>
+      <td>
+        <button ng-click="editEmployee(emp)">Edit</button>
+        <button ng-click="deleteEmployee(emp)">Delete</button>
+      </td>
+    </tr>
+  </table>
+  <h3>{{isEditing ? 'Update Employee' : 'Add New Employee'}}</h3>
+  <form ng-submit="saveEmployee()">
+    <input type="text" ng-model="newEmp.name" placeholder="Name" required>
+    <input type="text" ng-model="newEmp.companyName" placeholder="Company" required>
+    <input type="text" ng-model="newEmp.designation" placeholder="Designation" required>
+    <input type="number" ng-model="newEmp.salary" placeholder="Salary" required>
+    <button type="submit">{{isEditing ? 'Update' : 'Add'}}</button>
+  </form>
+
+</body>
+</html>
